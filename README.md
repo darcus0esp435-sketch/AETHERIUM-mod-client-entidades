@@ -12,8 +12,12 @@ Este repositorio contiene únicamente la capa visual cliente del plugin Paper
 - Integración opcional y no obligatoria con AETHERIUM-CORE.
 
 ## Compilar
-Requiere JDK 25, Gradle 9.8 o compatible, Fabric Loader 0.20.1+, Fabric API
-0.170.1+26.4.1 y Loom 1.19-SNAPSHOT.
+Requiere JDK 25, Gradle 9.9.4 o compatible, Fabric Loader 0.20.1+, Fabric API
+0.170.1+26.4.1 y Fabric Loom 1.20-SNAPSHOT.
+
+Minecraft 26.1 y posteriores usan clases sin ofuscar; por eso este proyecto
+usa el plugin `net.fabricmc.fabric-loom`, no declara una dependencia de mappings
+y usa `implementation` para Loader y Fabric API.
 
 ```bash
 gradle build
@@ -40,5 +44,5 @@ desde este repositorio.
 - La silueta es un overlay: el modelo vanilla sigue visible debajo.
 - No se incluyen todavía modelos/UV/texturas finales ni animaciones por criatura.
 - No sustituye IA, combate, daño ni persistencia del plugin.
-- El soporte de mappings/render de 26.4.1 debe validarse con el build de CI y una
-  prueba dentro del cliente; el código no se considera probado en juego hasta entonces.
+- El código debe validarse con el build de CI y una prueba dentro del cliente;
+  no se considera probado en juego hasta entonces.

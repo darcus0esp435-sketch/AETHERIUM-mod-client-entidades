@@ -14,7 +14,7 @@ public final class AmbientAuraRenderer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.level == null || client.player == null || client.isPaused()) return;
             ClientLevel world = client.level;
-            RandomSource random = world.random;
+            RandomSource random = RandomSource.create();
             for (Entity entity : world.entitiesForRendering()) {
                 if (entity.distanceToSqr(client.player) > 32 * 32) continue;
                 CreatureTags.shortId(entity).flatMap(CreatureVisualProfile::find).ifPresent(profile -> {
